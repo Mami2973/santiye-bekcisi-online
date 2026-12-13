@@ -1,0 +1,84 @@
+MAFİA GAMING — ŞANTİYE BEKÇİSİ 3D V16.0 ONLINE HD
+================================================
+
+1. BİLGİSAYARDA TEST (WINDOWS)
+- ZIP dosyasını bir klasöre çıkart. Dosyaları ayrı ayrı taşıma.
+- https://nodejs.org/ adresinden Node.js 22 veya daha yeni LTS sürümünü kur.
+- BASLAT_WINDOWS.bat dosyasına çift tıkla. Siyah sunucu penceresini kapatma.
+- Tarayıcı açılmazsa http://localhost:3000 adresini elle aç.
+- ONLINE OYNA butonuna bas, isim yaz, mod ve harita seç, oda oluştur.
+- Aynı bilgisayarda ikinci bir tarayıcı sekmesi aç ve aynı adrese git.
+- İkinci oyuncu adı yaz, 6 haneli kodu gir, katıl. İki oyuncu hazır olsun.
+- Oda sahibi BAŞLAT butonuna basar. Karşılıklı modda iki farklı takım gerekir.
+- İstersen terminalde npm test çalıştırarak sunucu testlerini tekrarla.
+- Mac/Linux: klasörde node server.js komutu, ardından aynı localhost adresi.
+
+2. AYNI WI-FI AĞINDA TELEFONLA TEST
+- Sunucunun çalıştığı Windows PC'de Komut İstemi aç, ipconfig yaz.
+- Aktif Wi-Fi/Ethernet IPv4 adresini bul (örnek: 192.168.1.20).
+- Telefonu aynı Wi-Fi'a bağla, Safari/Chrome'da http://192.168.1.20:3000
+  adresini aç (örnek IP yerine PC'nin gerçek IP'sini yaz).
+- Windows güvenlik duvarı sorarsa yalnızca özel ağ erişimine izin ver.
+- Telefonun mobil verisini değil aynı yerel ağı kullan. Router misafir ağı
+  cihazlar arası bağlantıyı engelleyebilir. İnternete port açman gerekmez.
+
+3. HERKESİN İNTERNETTEN GİREBİLMESİ (GITHUB + RENDER)
+- https://github.com/ hesabınla giriş yap. New repository ile
+  santiye-bekcisi-online adlı bir repo oluştur (Private olabilir).
+- Repoda Add file > Upload files seç. ZIP'in içindeki dosyaları seçip
+  Commit changes yap. ZIP dosyasını doğrudan yükleme!
+- Kök dizinde index.html, online.html, server.js, maps.json,
+  package.json ve diğer paket dosyaları görünmeli.
+- https://dashboard.render.com/ adresine giriş yap; GitHub bağlantısını kur.
+- New > Web Service seç, repoyu bağla. Static Site seçme.
+- Name: mafia-gaming-online (kullanılmışsa farklı isim yaz)
+- Runtime: Node; Branch: main (repo dalın hangisiyse o)
+- Root Directory: boş bırak; Build Command: npm install
+- Start Command: npm start; Instance Type: Free (varsa)
+- Health Check Path: /health (isteğe bağlı)
+- Deploy / Create Web Service düğmesine bas. Başarılı olduğunda Render
+  sana https://...onrender.com biçiminde gerçek adres verir.
+- Bu adresi arkadaşlarına gönder. Herkes aynı URL'yi açmalı. Oda kodunu paylaş.
+- Yeni sürüm için GitHub'a değişiklik yükle. Tek sunucu instance kullan.
+- Ücretsiz Render servisi yaklaşık 15 dakika trafik olmazsa uyuyabilir;
+  ilk açılış gecikebilir. Oda ve maç verileri RAM'dedir; yeniden başlatma
+  veya deploy ile kaybolur. Ücretsiz plan kota ve koşulları değişebilir.
+- Özel anahtar, şifre, kredi kartı verisi bu dosyalara yazma.
+
+4. OYUN MODLARI VE KONTROLLER
+- Ortak devriye: 2–4 oyuncu, ortak NPC'ler ve hurda stoğu.
+- Rekabetçi: 2–4 oyuncu, aynı NPC'ler, en yüksek kişisel skor kazanır.
+- Bekçiler vs Hırsızlar: 2–8 oyuncu, iki takım. Hırsız E ile malzeme
+  alıp kendi başlangıç alanına getirerek E ile teslim eder. Haritada
+  başlangıç alanı sarı çerçeve ile gösterilir. Hedef toplam stoğun %30'u.
+  Bekçi E/jop ile rakibini yakalar; şok rakibi geçici durdurur.
+- WASD, fare; E / kilitli fare sol tık; 1 fener, 2 şok, 3 jop,
+  4 polis, 5 çay, 6 drone, 9 alarm, B Kangal, SHIFT koş, ESC oda paneli.
+- Online oyun duraklatılamaz; ESC yalnızca kişisel oda panelini açar.
+- Polis ve Kangal desteği karşılıklı modda devre dışıdır (denge için).
+- Mobil joystick, kamera sürükleme, dokunmatik ekipman tuşları çalışır.
+- Oda panelinde yazılı sohbet ve davet bağlantısı kopyalama vardır.
+- Grafik HD varsayılan. Akıcı ve Ultra HD seçenekleri de var.
+
+5. KAPSAM / SINIRLAR
+- Tek oyunculu V15 HD kariyer kodu korunmuştur; ana menüde Online Oyna eklenmiştir.
+- Online oyun aynı V15 geometrisini, 10 kurgusal haritayı ve kontrol sistemini
+  kullanır; online para yalnızca maç puanıdır. Çevrimdışı kariyer, market,
+  ekipman yükseltmeleri, şirket/banka online maçlara aktarılmaz.
+- Online temel donanım standarttır; ATV, gece görüşü, pil şarjı ve bazı
+  tek oyunculu görevler çevrimiçi henüz uygulanmadı. Kangal online ortak
+  devriye ve rekabetçi modda standart yardımcı olarak gelir.
+- Socket.IO kurulumu gerekmez: bağımlılıksız Node HTTP sunucu, yaklaşık
+  160 ms aralıkla durum eşitleme yapar. Gösterilen ms HTTP gidiş-dönüşüdür.
+- Oda kodu davet amaçlıdır, şifreli kimlik doğrulama değildir. Oturum
+  token'ı sunucuda üretilir. Sunucu hareket, skor, stok ve yetkiyi doğrular;
+  bu kapsamlı anti-cheat veya büyük ölçekli üretim güvenliği değildir.
+- Bağlantı kesilirse tarayıcı yeniden dener; 45 saniye kopuklukta oturum
+  silinir. Sayfayı yenilemek yeniden odaya katılmayı gerektirebilir.
+- Kalıcı online hesap/veritabanı, genel oda listesi, sesli sohbet,
+  arkadaş/klan, sonsuz vardiya modu ve sezon liderliği henüz yoktur.
+- Fiziksel iPhone, internet üzerindeki Render dağıtımı ve donanımsal WebGL
+  bu paketin hazırlanması sırasında doğrulanmadı. Yerel sunucu API testleri
+  ve simüle edilmiş iki tarayıcı üzerinden ortak lobi/maç/sohbet test edildi.
+- Gerçek bina ve fotogerçekçi karakter modelleri önceki V15 ile aynı
+  sınırlamalara sahiptir. Bu paket online altyapı güncellemesidir.
